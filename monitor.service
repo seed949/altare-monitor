@@ -1,0 +1,19 @@
+# Systemd unit — HANYA bila servernya Workstation (punya systemd).
+# Sandbox Altare TIDAK punya systemd: jangan pakai file ini, pakai run.sh.
+# Pasang (di Workstation, sebagai root):
+#   cp monitor.service /etc/systemd/system/monitor.service
+#   systemctl daemon-reload && systemctl enable --now monitor.service
+[Unit]
+Description=Dorry make.fun monitor (Altare)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/root/monitor
+ExecStart=/usr/bin/python3 /root/monitor/monitor.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
